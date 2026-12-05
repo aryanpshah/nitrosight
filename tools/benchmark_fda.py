@@ -75,7 +75,10 @@ def catalogue() -> list[dict]:
     rows = json.loads(RESULTS.read_text(encoding="utf-8"))
     seen: dict[str, dict] = {}
     for r in rows:
-        if r.get("smiles"):
+        # Held out for the same reason as in benchmark_tools.catalogue: a row whose
+        # drawing and CAS lookup disagree has no established structure to compare on.
+        # The two selections must stay identical or the positional R#### ids diverge.
+        if r.get("smiles") and r.get("structure_basis") != "conflict_needs_review":
             key = (r.get("catalogue_no") or "").strip() or r["impurity_name"].lower()
             seen.setdefault(key, r)
     return list(seen.values())

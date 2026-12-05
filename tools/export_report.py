@@ -24,7 +24,8 @@ COLUMNS = [
     "final_ai_ng_day", "final_basis",
     "fda_published_category", "fda_published_ai_ng_day",
     "cpca_category", "cpca_ai_ng_day", "potency_score", "factors",
-    "confidence", "method", "needs_review", "smiles", "issue", "override_note",
+    "confidence", "method", "structure_basis", "needs_review", "smiles", "issue",
+    "override_note",
     # Appended AFTER every existing column, so no existing column changes
     # position and a reader that goes by column index keeps working.
     #
@@ -73,6 +74,7 @@ def flatten(row: dict) -> dict:
                    or (row.get("triage_exit") or ""),
         "confidence": row.get("confidence", ""),
         "method": row.get("method", ""),
+        "structure_basis": row.get("structure_basis", ""),
         # How the reported structure was chosen among the candidates:
         # only_candidate / vendor_name_route / worst_case. Without this a
         # consumer cannot tell a determined structure from a worst-case pick.

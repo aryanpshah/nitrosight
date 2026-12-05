@@ -49,7 +49,7 @@
  },
  {
   "name": "N-Nitroso Argatroban",
-  "smiles": "CC1Cc2cccc(S(=O)(=O)N[C@@H](CCCN=C(N)N)C(=O)N3CC[C@@H](C)C[C@@H]3C(=O)O)c2N(N=O)C1",
+  "smiles": "CC1Cc2cccc(S(=O)(=O)N[C@@H](CCCNC(=N)N)C(=O)N3CC[C@@H](C)C[C@@H]3C(=O)O)c2N(N=O)C1",
   "published_category": 4,
   "date_added": null,
   "confidence": "medium",
@@ -145,7 +145,7 @@
  },
  {
   "name": "N-Nitroso Caspofungin",
-  "smiles": "CC[C@H](C)C[C@H](C)CCCCCCCCC(=O)N[C@H]1C[C@@H](O)[C@@H](N(CCN)N=O)NC(=O)[C@@H]2[C@@H](O)CCN2C(=O)[C@H]([C@H](O)CCN)NC(=O)[C@H]([C@H](O)[C@@H](O)c2ccc(O)cc2)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@H]([C@@H](C)O)NC1=O",
+  "smiles": "CC[C@H](C)C[C@H](C)CCCCCCCCC(=O)N[C@H]1C[C@@H](O)[C@@H](N(CCN)N=O)NC(=O)[C@@H]2[C@@H](O)CCN2C(=O)[C@H]([C@H](O)CCN)NC(=O)C([C@H](O)[C@@H](O)c2ccc(O)cc2)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)C([C@@H](C)O)NC1=O",
   "published_category": 4,
   "date_added": null,
   "confidence": "medium",
@@ -301,14 +301,14 @@
  },
  {
   "name": "N-Nitroso Desmethyl Clarithromycin",
-  "smiles": "CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@@H](O[C@@H]2O[C@H](C)C[C@H](N(C)N=O)[C@H]2O)[C@](C)(OC)C[C@@H](C)C(=O)[C@H](C)[C@@H](O)[C@]1(C)O",
+  "smiles": "CC[C@@H](O)[C@@](C)(O)[C@H](O)[C@@H](C)C(=O)[C@H](C)C[C@@](C)(OC)[C@H](OC)[C@@H](C)[C@H](O)[C@@H](C)C(=O)O[C@H](CC)[C@@](C)(O)[C@H](O[C@H]1C[C@@](C)(OC)[C@@H](O)[C@H](C)O1)[C@@H](C)C(=O)[C@H](C)CC(C)(OC)OC",
   "published_category": 4,
   "date_added": null,
   "confidence": "medium",
-  "cat_balanced": 4,
-  "cat_guidance": 4,
-  "cat_reference": 4,
-  "agrees": true,
+  "cat_balanced": null,
+  "cat_guidance": null,
+  "cat_reference": null,
+  "agrees": false,
   "inspected_during_development": false
  },
  {
@@ -469,7 +469,7 @@
  },
  {
   "name": "N-Nitroso Enalapril",
-  "smiles": "CCOC(=O)[C@H](CCc1ccccc1)N(N=O)[C@@H](C)C(=O)N1CCC[C@H]1C(=O)O",
+  "smiles": "CCOC(=O)[C@H](CCc1ccccc1)N(N=O)[C@@H](C)C(=O)N1CCCC1C(=O)O",
   "published_category": 5,
   "date_added": null,
   "confidence": "medium",
@@ -697,7 +697,7 @@
  },
  {
   "name": "N-Nitroso Isradipine",
-  "smiles": "COC(=O)C1=C(C)N(N=O)C(C)=C(C(=O)OC(C)C)C1c1cccc2nonc12",
+  "smiles": "COC(=O)C1=C(C)N(N=O)C(C)=C(C(=O)OC(C)C)C1Cc1cccc2nonc12",
   "published_category": 5,
   "date_added": null,
   "confidence": "medium",
@@ -1021,7 +1021,7 @@
  },
  {
   "name": "N-Nitroso Perindopril",
-  "smiles": "CCC[C@@H](C(=O)OCC)N(N=O)[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCCC[C@@H]21",
+  "smiles": "CCC[C@@H](C(=O)OCC)N(N=O)[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@]2(C)CCCC[C@]12C",
   "published_category": 5,
   "date_added": null,
   "confidence": "medium",
@@ -1081,7 +1081,7 @@
  },
  {
   "name": "N-Nitroso Pramipexole",
-  "smiles": "CCCN(N=O)[C@H]1CCc2nc(N)sc2C1",
+  "smiles": "CCCN(N=O)C1CCc2nc(N)sc2C1",
   "published_category": 3,
   "date_added": null,
   "confidence": "medium",

@@ -45,6 +45,7 @@ from resolve import FDALimits  # noqa: E402
 
 RESULTS = ROOT / "data" / "resolved_structures.json"
 FDA_OUT = ROOT / "data" / "fda_benchmark_output.tsv"
+FDA_IN = ROOT / "data" / "fda_benchmark_input.tsv"
 OUT = ROOT / "data" / "tool_comparison.json"
 
 
@@ -130,6 +131,32 @@ def novartis_category(mod, smiles: str):
         return None, f"category mapping failed: {type(exc).__name__}"
 
 
+def check_fda_input_matches(structures: list[tuple[str, str]]) -> None:
+    """Refuse to compare our scores against an FDA run on different molecules.
+
+    benchmark_tools reads FDA's output from disk instead of invoking the Java tool,
+    and the R#### ids are positional. So if the catalogue is re-resolved and a
+    structure changes, the ids still line up while the molecules behind them no
+    longer do, and every number printed below is quietly wrong. This caught exactly
+    that: three apparent category divergences that were only a stale TSV.
+    """
+    import csv  # noqa: PLC0415
+    if not FDA_IN.exists():
+        raise SystemExit(
+            f"{FDA_IN.relative_to(ROOT)} is missing. Run: python tools/benchmark_fda.py")
+    with FDA_IN.open(encoding="utf-8", newline="") as fh:
+        fed = {r[0]: r[1].strip() for r in list(csv.reader(fh, delimiter="\t"))[1:]
+               if len(r) >= 2}
+    stale = [i for i, smi in structures if i in fed and fed[i] != smi.strip()]
+    missing = [i for i, _ in structures if i not in fed]
+    if stale or missing:
+        raise SystemExit(
+            f"FDA's cached output is out of date: {len(stale)} structure(s) changed "
+            f"and {len(missing)} are absent from the input TSV. The R#### ids are "
+            "positional, so comparing against it would silently score different "
+            "molecules.\n  Re-run first: python tools/benchmark_fda.py")
+
+
 def load_fda() -> dict[str, int]:
     """Most potent site per structure, keyed by the R#### id used on export."""
     import csv  # noqa: PLC0415
@@ -152,7 +179,11 @@ def catalogue() -> list[dict]:
     rows = json.loads(RESULTS.read_text(encoding="utf-8"))
     seen: dict[str, dict] = {}
     for r in rows:
-        if r.get("smiles"):
+        # A row whose drawing and CAS lookup disagree has two candidate structures
+        # and no decision between them. Feeding one of them to three implementations
+        # measures their agreement on a molecule we have not established, so these
+        # are held out of the comparison exactly as they are held out of the catalogue.
+        if r.get("smiles") and r.get("structure_basis") != "conflict_needs_review":
             seen.setdefault((r.get("catalogue_no") or "").strip()
                             or r["impurity_name"].lower(), r)
     return list(seen.values())
@@ -174,6 +205,7 @@ def main() -> int:
         return 1
 
     rows = catalogue()
+    check_fda_input_matches([(f"R{i:04d}", r["smiles"]) for i, r in enumerate(rows)])
     fda = load_fda()
     fdalimits = FDALimits()
 

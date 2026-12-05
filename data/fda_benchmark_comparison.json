@@ -1,5 +1,36 @@
 [
  {
+  "id": "R0000",
+  "name": "Abacavir Nitroso 1",
+  "smiles": "[2H]C(=O)Nc1c(Cl)nc(N)nc1N(N=O)[C@@H]1C=C[C@H](CO)C1",
+  "verdict": "features differ",
+  "fda_category": 5,
+  "our_category": 5,
+  "fda_score": "5",
+  "our_score": null,
+  "fda_alpha_h": "0,1",
+  "our_alpha_h": "0,1",
+  "our_triaged": true,
+  "our_triage_reason": "No alpha-carbon carries more than one hydrogen (Figure 1, gate 2)",
+  "feature_diffs": [
+   {
+    "feature": "Chains of >=5-non-H atoms on both sides of NNO score",
+    "fda": 1,
+    "ours": 0
+   }
+  ],
+  "our_confidence": "medium"
+ },
+ {
+  "id": "R0002",
+  "name": "ABCRC-1 Nitroso Impurity-1",
+  "smiles": "NC1=NC2NC=NC2C(N(N=O)C2CC2)=N1",
+  "verdict": "we declined",
+  "our_category": null,
+  "fda_category": 5,
+  "our_reason": "Site 1: an alpha-carbon is double bonded to a heteroatom (N-nitrosamide / urea / guanidine); CPCA does not apply to this site (section IV.C)"
+ },
+ {
   "id": "R0004",
   "name": "Acarbose Nitroso Impurity 1",
   "smiles": "C[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O)[C@@H](O[C@@H]([C@H](O)[C@@H](O)C=O)[C@H](O)CO)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1N(N=O)[C@H]1C=C(CO)[C@@H](O)[C@H](O)[C@H]1O",
@@ -166,11 +197,20 @@
  {
   "id": "R0022",
   "name": "Di-Nitroso-Clonidine",
-  "smiles": "O=NN1CCN(N=O)C1=Nc1c(Cl)cccc1Cl",
+  "smiles": "C1CN(C(=NC2=C(C=CC=C2Cl)Cl)N1N=O)N=O",
   "verdict": "we declined",
   "our_category": null,
   "fda_category": 4,
   "our_reason": "Site 1: an alpha-carbon is double bonded to a heteroatom (N-nitrosamide / urea / guanidine); CPCA does not apply to this site (section IV.C); Site 2: an alpha-carbon is double bonded to a heteroatom (N-nitrosamide / urea / guanidine); CPCA does not apply to this site (section IV.C)"
+ },
+ {
+  "id": "R0032",
+  "name": "Eletriptan Nitroso Impurity",
+  "smiles": "CN1CCCC1Cc1cn(N=O)c2ccc(CCS(=O)(=O)c3ccccc3)cc12",
+  "verdict": "we declined",
+  "our_category": null,
+  "fda_category": 5,
+  "our_reason": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
  },
  {
   "id": "R0033",
@@ -216,28 +256,6 @@
    {
     "feature": "Chains of >=5-non-H atoms on both sides of NNO score",
     "fda": 1,
-    "ours": 0
-   }
-  ],
-  "our_confidence": "medium"
- },
- {
-  "id": "R0041",
-  "name": "Granisetron Nitroso Impurity",
-  "smiles": "Cn1nc(C(=O)NC2C[C@H]3CCC[C@@H](C2)N3N=O)c2ccccc21",
-  "verdict": "features differ",
-  "fda_category": 5,
-  "our_category": 5,
-  "fda_score": "6",
-  "our_score": null,
-  "fda_alpha_h": "1,1",
-  "our_alpha_h": "1,1",
-  "our_triaged": true,
-  "our_triage_reason": "No alpha-carbon carries more than one hydrogen (Figure 1, gate 2)",
-  "feature_diffs": [
-   {
-    "feature": "NNO in 5- or 6-membered ring (excluding pyrrolidine, 6-membered S-containing ring and morpholine) score",
-    "fda": 2,
     "ours": 0
    }
   ],
@@ -658,7 +676,7 @@
  {
   "id": "R0111",
   "name": "N-Nitroso Amlodipine EP Impurity B",
-  "smiles": "CCOC(=O)C1=C(COCCN)N(N=O)C(C)=C(C(=O)OC)C1c1ccccc1Cl",
+  "smiles": "CCOC(=O)C1=C(COCCNC(=O)c2ccccc2C(=O)NC)N(N=O)C(C)=C(C(=O)OC)C1c1ccccc1Cl",
   "verdict": "features differ",
   "fda_category": 5,
   "our_category": 5,
@@ -1199,6 +1217,15 @@
   "our_confidence": "high"
  },
  {
+  "id": "R0208",
+  "name": "N-Nitroso Desmethyl N-Nitroso Sumatriptan Impurity",
+  "smiles": "CN(C)CCc1cn(N=O)c2ccc(CS(=O)(=O)N(C)N=O)cc12",
+  "verdict": "we declined",
+  "our_category": null,
+  "fda_category": 5,
+  "our_reason": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
+ },
+ {
   "id": "R0221",
   "name": "N-Nitroso Diclofenac",
   "smiles": "C1=CC=C(C(=C1)CC(=O)O)N(C2=C(C=CC=C2Cl)Cl)N=O",
@@ -1223,7 +1250,7 @@
  {
   "id": "R0237",
   "name": "N-Nitroso Enalapril",
-  "smiles": "CCOC(=O)[C@H](CCc1ccccc1)N(N=O)[C@@H](C)C(=O)N1CCC[C@H]1C(=O)O",
+  "smiles": "CCOC(=O)[C@H](CCc1ccccc1)N(N=O)[C@@H](C)C(=O)N1CCCC1C(=O)O",
   "verdict": "features differ",
   "fda_category": 5,
   "our_category": 5,
@@ -1646,7 +1673,7 @@
  {
   "id": "R0292",
   "name": "N-Nitroso Isradipine",
-  "smiles": "COC(=O)C1=C(C)N(N=O)C(C)=C(C(=O)OC(C)C)C1c1cccc2nonc12",
+  "smiles": "COC(=O)C1=C(C)N(N=O)C(C)=C(C(=O)OC(C)C)C1Cc1cccc2nonc12",
   "verdict": "features differ",
   "fda_category": 5,
   "our_category": 5,
@@ -1953,7 +1980,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0350",
+  "id": "R0349",
   "name": "N-Nitroso Nifedipine",
   "smiles": "COC(=O)C1=C(C)N(N=O)C(C)=C(C(=O)OC)C1c1ccccc1[N+](=O)[O-]",
   "verdict": "features differ",
@@ -1975,7 +2002,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0351",
+  "id": "R0350",
   "name": "N-Nitroso Niflumic Acid",
   "smiles": "O=NN(c1cccc(C(F)(F)F)c1)c1ncccc1C(=O)O",
   "verdict": "features differ",
@@ -1997,7 +2024,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0352",
+  "id": "R0351",
   "name": "N-Nitroso Nilotinib",
   "smiles": "Cc1cn(-c2cc(NC(=O)c3ccc(C)c(N(N=O)c4nccc(-c5cccnc5)n4)c3)cc(C(F)(F)F)c2)cn1",
   "verdict": "features differ",
@@ -2019,7 +2046,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0353",
+  "id": "R0352",
   "name": "N-Nitroso Nimodipine",
   "smiles": "COCCOC(=O)C1=C(C)N(N=O)C(C)=C(C(=O)OC(C)C)C1c1cccc([N+](=O)[O-])c1",
   "verdict": "features differ",
@@ -2041,7 +2068,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0356",
+  "id": "R0355",
   "name": "N-Nitroso Nisoldipine",
   "smiles": "COC(=O)C1=C(C)N(N=O)C(C)=C(C(=O)OCC(C)C)C1c1ccccc1[N+](=O)[O-]",
   "verdict": "features differ",
@@ -2063,7 +2090,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0366",
+  "id": "R0365",
   "name": "N-Nitroso Olodaterol",
   "smiles": "COc1ccc(CC(C)(C)N(C[C@H](O)c2cc(O)cc3c2OCC(=O)N3)N=O)cc1",
   "verdict": "features differ",
@@ -2090,7 +2117,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0367",
+  "id": "R0366",
   "name": "N-Nitroso Omeprazole Impurity",
   "smiles": "COc1ccc2c(c1)nc(S(=O)Cc1ncc(C)c(OC)c1C)n2N=O",
   "verdict": "we declined",
@@ -2099,7 +2126,7 @@
   "our_reason": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
  },
  {
-  "id": "R0375",
+  "id": "R0374",
   "name": "N-Nitroso Pazopanib",
   "smiles": "Cc1ccc(N(N=O)c2nccc(N(C)c3ccc4c(C)n(C)nc4c3)n2)cc1S(N)(=O)=O",
   "verdict": "features differ",
@@ -2121,9 +2148,9 @@
   "our_confidence": "low"
  },
  {
-  "id": "R0376",
+  "id": "R0375",
   "name": "N-Nitroso Perindopril",
-  "smiles": "CCC[C@@H](C(=O)OCC)N(N=O)[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCCC[C@@H]21",
+  "smiles": "CCC[C@@H](C(=O)OCC)N(N=O)[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@]2(C)CCCC[C@]12C",
   "verdict": "features differ",
   "fda_category": 5,
   "our_category": 5,
@@ -2153,7 +2180,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0399",
+  "id": "R0398",
   "name": "N-Nitroso Quinapril Impurity",
   "smiles": "CCOC(=O)[C@H](CCC1=CC=CC=C1)N([C@@H](C)C(=O)N2CC3=CC=CC=C3C[C@H]2C(=O)O)N=O",
   "verdict": "features differ",
@@ -2185,7 +2212,7 @@
   "our_confidence": "high"
  },
  {
-  "id": "R0400",
+  "id": "R0399",
   "name": "N-Nitroso Quinapril-D5",
   "smiles": "CCOC(=O)[C@H](CCc1ccccc1)N(N=O)[C@@H](C)C(=O)N1Cc2ccccc2C[C@H]1C(=O)O",
   "verdict": "features differ",
@@ -2217,7 +2244,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0403",
+  "id": "R0402",
   "name": "N-Nitroso Ramipril",
   "smiles": "CCOC(=O)[C@H](CCc1ccccc1)N(N=O)[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@@H]21",
   "verdict": "features differ",
@@ -2249,7 +2276,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0407",
+  "id": "R0406",
   "name": "N-Nitroso Risdiplam",
   "smiles": "Cc1cn2nc(-c3cc(=O)n4cc(N5CCN(N=O)C6(CC6)C5)ccc4n3)cc(C)c2n1",
   "verdict": "features differ",
@@ -2271,7 +2298,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0412",
+  "id": "R0411",
   "name": "N-Nitroso Salbutamol",
   "smiles": "CC(C)(C)N(CC(O)c1ccc(O)c(CO)c1)N=O",
   "verdict": "features differ",
@@ -2293,7 +2320,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0419",
+  "id": "R0418",
   "name": "N-Nitroso Spirapril",
   "smiles": "CCOC(=O)[C@H](CCc1ccccc1)N(N=O)[C@@H](C)C(=O)N1CC2(C[C@H]1C(=O)O)SCCS2",
   "verdict": "features differ",
@@ -2325,7 +2352,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0423",
+  "id": "R0422",
   "name": "N-Nitroso Temocapril",
   "smiles": "CCOC(=O)[C@H](CCc1ccccc1)N(N=O)[C@H]1CS[C@H](c2cccs2)CN(CC(=O)O)C1=O",
   "verdict": "features differ",
@@ -2357,7 +2384,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0429",
+  "id": "R0428",
   "name": "N-Nitroso Terbutaline",
   "smiles": "CC(C)(C)N(CC(O)c1cc(O)cc(O)c1)N=O",
   "verdict": "features differ",
@@ -2379,7 +2406,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0434",
+  "id": "R0433",
   "name": "N-Nitroso Ticagrelor",
   "smiles": "CCCSC1=NC2=C(C(=N1)N([C@@H]3C[C@H]3C4=CC(=C(C=C4)F)F)N=O)N=NN2[C@@H]5C[C@@H]([C@H]([C@H]5O)O)OCCO",
   "verdict": "features differ",
@@ -2401,7 +2428,7 @@
   "our_confidence": "high"
  },
  {
-  "id": "R0436",
+  "id": "R0435",
   "name": "N-Nitroso Timolol",
   "smiles": "CC(C)(C)N(C[C@H](O)COc1nsnc1N1CCOCC1)N=O",
   "verdict": "features differ",
@@ -2423,7 +2450,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0438",
+  "id": "R0437",
   "name": "N-Nitroso Tofacitinib",
   "smiles": "C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(N=O)c1ncnc2[nH]ccc12",
   "verdict": "features differ",
@@ -2450,7 +2477,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0439",
+  "id": "R0438",
   "name": "N-Nitroso Tofacitinib Impurity 2",
   "smiles": "C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(N=O)c1ncnc2[nH]ccc12",
   "verdict": "features differ",
@@ -2477,7 +2504,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0440",
+  "id": "R0439",
   "name": "N-Nitroso Tofacitinib Impurity 6",
   "smiles": "C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(N=O)c1ncnc2[nH]ccc12",
   "verdict": "features differ",
@@ -2504,7 +2531,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0443",
+  "id": "R0442",
   "name": "N-Nitroso Trandolapril",
   "smiles": "CCOC(=O)[C@H](CCc1ccccc1)N(N=O)[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@H]2CCCC[C@@H]21",
   "verdict": "features differ",
@@ -2536,7 +2563,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0460",
+  "id": "R0459",
   "name": "N-Nitroso-2-methylthiazolidine 4-Carboxylic Acid",
   "smiles": "CC1N(C(CS1)C(=O)O)N=O",
   "verdict": "features differ",
@@ -2563,7 +2590,7 @@
   "our_confidence": "high"
  },
  {
-  "id": "R0461",
+  "id": "R0460",
   "name": "N-Nitroso-2,2,5-trimethyl-1,3-oxazolidine",
   "smiles": "CC1CN(C(O1)(C)C)N=O",
   "verdict": "features differ",
@@ -2590,7 +2617,7 @@
   "our_confidence": "high"
  },
  {
-  "id": "R0467",
+  "id": "R0466",
   "name": "N-Nitroso-desmethyl Trimebutine",
   "smiles": "CCC(COC(=O)c1cc(OC)c(OC)c(OC)c1)(c1ccccc1)N(C)N=O",
   "verdict": "features differ",
@@ -2612,7 +2639,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0471",
+  "id": "R0470",
   "name": "N-nitroso-dimethylamine (NDMA)",
   "smiles": "CN(C)N=O",
   "verdict": "we declined",
@@ -2621,7 +2648,7 @@
   "our_reason": "alpha-hydrogen pattern 3,3 does not appear in Table A; this structure is outside the CPCA's defined scope and needs expert review"
  },
  {
-  "id": "R0477",
+  "id": "R0476",
   "name": "N-Nitroso-Lisinopril-D5",
   "smiles": "NCCCC[C@@H](C(=O)N1CCC[C@H]1C(=O)O)N(N=O)[C@@H](CCc1ccccc1)C(=O)O",
   "verdict": "features differ",
@@ -2653,7 +2680,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0478",
+  "id": "R0477",
   "name": "N-Nitroso-Mefenamic Acid (Na Salt)",
   "smiles": "Cc1cccc(N(N=O)c2ccccc2C(=O)O)c1C",
   "verdict": "features differ",
@@ -2675,7 +2702,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0480",
+  "id": "R0479",
   "name": "N-Nitroso-N-2,3-xylylanthranilic acid",
   "smiles": "CC1=C(C(=CC=C1)N(C2=CC=CC=C2C(=O)O)N=O)C",
   "verdict": "features differ",
@@ -2697,7 +2724,7 @@
   "our_confidence": "high"
  },
  {
-  "id": "R0505",
+  "id": "R0503",
   "name": "N-Nitroso-Vildagliptin Carboxylic Acid Impurity",
   "smiles": "N#C[C@@H]1CCCN1C(=O)CN(N=O)C12CC3CC(CC(O)(C3)C1)C2",
   "verdict": "features differ",
@@ -2719,7 +2746,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0521",
+  "id": "R0519",
   "name": "N-Nitrosodimethylamine-\u00b9\u00b3C\u2082D6",
   "smiles": "CN(C)N=O",
   "verdict": "we declined",
@@ -2728,7 +2755,7 @@
   "our_reason": "alpha-hydrogen pattern 3,3 does not appear in Table A; this structure is outside the CPCA's defined scope and needs expert review"
  },
  {
-  "id": "R0522",
+  "id": "R0520",
   "name": "N-Nitrosodimethylamine-D6",
   "smiles": "[2H]C([2H])([2H])N(C([2H])([2H])[2H])N=O",
   "verdict": "we declined",
@@ -2737,7 +2764,16 @@
   "our_reason": "alpha-hydrogen pattern 3,3 does not appear in Table A; this structure is outside the CPCA's defined scope and needs expert review"
  },
  {
-  "id": "R0554",
+  "id": "R0549",
+  "name": "N,N-dimethyl-2-(1-nitroso-5-((pyrrolidin-1-ylsulfonyl)methyl)-1H-indol-3-yl)ethanamine",
+  "smiles": "CN(C)CCc1cn(N=O)c2ccc(CS(=O)(=O)N3CCCC3)cc12",
+  "verdict": "we declined",
+  "our_category": null,
+  "fda_category": 5,
+  "our_reason": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
+ },
+ {
+  "id": "R0552",
   "name": "N1-Nitroso Arotinolol",
   "smiles": "CC(C)(C)N(CC(O)CSc1nc(-c2ccc(C(N)=O)s2)cs1)N=O",
   "verdict": "features differ",
@@ -2759,7 +2795,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0560",
+  "id": "R0558",
   "name": "Nitroso Amlodipine Impurity",
   "smiles": "CCOC(=O)C1=C(COCCN)N(N=O)C(C)=C(C(=O)OC)C1c1ccccc1Cl",
   "verdict": "features differ",
@@ -2781,7 +2817,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0561",
+  "id": "R0559",
   "name": "Nitroso Amlodipine Impurity B",
   "smiles": "CCOC(=O)C1=C(COCCN)N(N=O)C(C)=C(C(=O)OC)C1c1ccccc1Cl",
   "verdict": "features differ",
@@ -2803,7 +2839,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0574",
+  "id": "R0572",
   "name": "Nitroso Perindopril EP impurity B",
   "smiles": "CCC[C@@H](C(=O)OCC)N(N=O)[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCCC[C@@H]21",
   "verdict": "features differ",
@@ -2835,7 +2871,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0575",
+  "id": "R0573",
   "name": "Nitroso Phthaloyl Amlodipine",
   "smiles": "CCOC(=O)C1=C(COCCN)N(N=O)C(C)=C(C(=O)OC)C1c1ccccc1Cl",
   "verdict": "features differ",
@@ -2857,7 +2893,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0578",
+  "id": "R0576",
   "name": "Nitroso Rifabutin Impurity",
   "smiles": "CO[C@H]1/C=C/O[C@@]2(C)Oc3c(C)c(O)c4c(O)c(c5c(c4c3C2=O)N(N=O)C2(CCN(CC(C)C)CC2)N=5)=NC(=O)/C(C)=C\\C=C\\[C@H](C)[C@H](O)[C@@H](C)[C@@H](O)[C@@H](C)[C@H](OC(C)=O)[C@@H]1C",
   "verdict": "features differ",
@@ -2879,7 +2915,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0592",
+  "id": "R0590",
   "name": "Primaquine Nitroso Impurity",
   "smiles": "COc1cc(N(N=O)C(C)CCCN)c2ncccc2c1",
   "verdict": "features differ",
@@ -2901,7 +2937,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0593",
+  "id": "R0591",
   "name": "Primaquine Nitroso Impurity (2HCl Salt)",
   "smiles": "COc1cc(N(N=O)C(C)CCCN)c2ncccc2c1",
   "verdict": "features differ",
@@ -2923,7 +2959,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0612",
+  "id": "R0610",
   "name": "Selumetinib Nitroso Impurity-1",
   "smiles": "Cn1cnc2c(F)c(N(N=O)c3ccc(Br)cc3Cl)c(C(=O)NOCCO)cc21",
   "verdict": "features differ",
@@ -2945,7 +2981,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0613",
+  "id": "R0611",
   "name": "Selumetinib Nitroso Impurity-2",
   "smiles": "Cn1cnc2c(F)c(N(N=O)c3ccc(Br)cc3Cl)c(C(=O)NOCCO)cc21",
   "verdict": "features differ",
@@ -2967,7 +3003,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0614",
+  "id": "R0612",
   "name": "Selumetinib Nitroso Impurity-3",
   "smiles": "Cn1cnc2c(F)c(N(N=O)c3ccc(Br)cc3Cl)c(C(=O)NOCCO)cc21",
   "verdict": "features differ",
@@ -2989,7 +3025,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0615",
+  "id": "R0613",
   "name": "Selumetinib Nitroso Impurity-4",
   "smiles": "Cn1cnc2c(F)c(N(N=O)c3ccc(Br)cc3Cl)c(C(=O)NOCCO)cc21",
   "verdict": "features differ",
@@ -3011,7 +3047,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0617",
+  "id": "R0615",
   "name": "Ticagrelor -3 Nitroso Impurity",
   "smiles": "CCCSC1=NC2=C(C(=N1)N([C@@H]3C[C@H]3C4=CC(=C(C=C4)F)F)N=O)N=NN2[C@@H]5C[C@@H]([C@@H]6[C@H]5OC(O6)(C)C)OCCO",
   "verdict": "features differ",
@@ -3033,7 +3069,7 @@
   "our_confidence": "high"
  },
  {
-  "id": "R0618",
+  "id": "R0616",
   "name": "Ticagrelor Nitroso Impurity 19",
   "smiles": "CCCSc1nc(N(N=O)[C@@H]2C[C@H]2c2ccc(F)c(F)c2)c2nnn([C@@H]3C[C@H](OCCO)[C@@H](O)[C@H]3O)c2n1",
   "verdict": "features differ",
@@ -3055,7 +3091,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0619",
+  "id": "R0617",
   "name": "Ticagrelor Nitroso Impurity 2",
   "smiles": "CCCSc1nc(N(N=O)[C@@H]2C[C@H]2c2ccc(F)c(F)c2)c2nnn([C@@H]3C[C@H](OCCO)[C@@H](O)[C@H]3O)c2n1",
   "verdict": "features differ",
@@ -3077,7 +3113,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0630",
+  "id": "R0628",
   "name": "(3R,4R)-1-Nitroso Tofacitinib",
   "smiles": "C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(N=O)c1ncnc2[nH]ccc12",
   "verdict": "features differ",
@@ -3104,7 +3140,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0651",
+  "id": "R0649",
   "name": "1-Nitrosopyridinium",
   "smiles": "C1=CC=[N+](C=C1)N=O",
   "verdict": "we declined",
@@ -3113,7 +3149,7 @@
   "our_reason": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
  },
  {
-  "id": "R0663",
+  "id": "R0661",
   "name": "2,2,6,6-tetramethyl-1-nitrosopiperidine",
   "smiles": "CC1(CCCC(N1N=O)(C)C)C",
   "verdict": "features differ",
@@ -3135,7 +3171,7 @@
   "our_confidence": "high"
  },
  {
-  "id": "R0668",
+  "id": "R0666",
   "name": "3-(4-methyl-3-(methyl(7-nitroso-7H-pyrrolo[2,3-d]pyrimidin-4-yl)amino)piperidin-1-yl)-3-oxopropanenitrile",
   "smiles": "C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(N=O)c1ncnc2[nH]ccc12",
   "verdict": "features differ",
@@ -3162,7 +3198,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0689",
+  "id": "R0687",
   "name": "5-((2,4-dichlorophenyl)(nitroso)amino)-4-fluoro-N-(2-hydroxyethoxy)-1-methyl-1H-benzo[d]imidazole-6-carboxamide",
   "smiles": "Cn1cnc2c(F)c(N(N=O)c3ccc(Br)cc3Cl)c(C(=O)NOCCO)cc21",
   "verdict": "features differ",
@@ -3184,7 +3220,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0692",
+  "id": "R0690",
   "name": "7-nitroso-7H-purine-6-thiol",
   "smiles": "O=Nn1cnc2ncnc(S)c21",
   "verdict": "we declined",

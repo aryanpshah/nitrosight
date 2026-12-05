@@ -1,41 +1,55 @@
 """
-Merge image-derived structures into the catalogue, following what the evidence supports.
+Merge the vendor's own structure drawings into the catalogue.
 
-Adjudicating every disagreement against the workbook's own potency category gave a clear
-pattern:
+The vendor's drawing is the primary source. It is the supplier's own statement of
+which molecule they sell, so nothing else answers "which compound is this" better.
+A structure we build by nitrosating the parent drug is only ever a guess at that
+question, and a guess that picks the wrong nitrogen produces a confident category
+for a molecule nobody sells.
 
-    our confidence    image right    inference right
-    high                   0               3
-    medium                 2               4
-    low                    3               0
+Order of preference:
 
-So the rule is not "prefer the picture" or "prefer the lookup". It is:
+  1. CAS number present -> the drawing and PubChem are CROSS-CHECKED.
+     They agree  -> keep the PubChem structure. Same molecule either way, but
+                    PubChem is an exact record rather than an optical
+                    reconstruction, so it carries no reading error.
+     They differ -> take neither. Flag the row and score nothing, because one of
+                    the two is wrong and only a chemist can say which.
+  2. No CAS, drawing present -> use the drawing. There is nothing to check it
+     against, so it is marked image_only and stays open to review.
+  3. No drawing -> unchanged by this tool. A CAS keeps its PubChem structure; with
+     neither, the row keeps the structure inferred from its parent drug.
 
-  * high confidence (CAS-verified)  -> keep ours. Recognition errs here, we do not.
-  * medium                          -> keep ours, but flag any disagreement for review.
-  * low / unresolved / no structure -> take the image. It wins every time we could judge.
+Every row comes out carrying `structure_basis`, which says plainly where its
+structure came from. That is the field to report, not `confidence`: a structure
+inferred from a parent drug was labelled "medium" confidence because exactly one
+nitrosation site existed, which says the guess was unambiguous, not that it was
+right.
 
-One override sits above all of that. Many rows carry a potency category filled in by
-someone else on the workbook's 'Nitrosamine impurity' sheet. Where that independent
-category backs the image against us, the image is taken whatever our confidence said,
-because two sources now agree and we are the outlier.
+WHY THIS REPLACES THE EARLIER RULE. The previous policy kept our own structure at
+medium confidence and took the picture only at low or unresolved. It rested on
+adjudicating 22 rows against the workbook's category column, which at medium
+confidence split 2 for the image against 4 for the inference. Independent manual
+review of seven compounds by a co-author later found the inference wrong on three
+of four checkable rows, and in two of those the vendor's drawing had been sitting
+in the workbook unused. Six adjudications is too thin a basis to outrank the
+source document.
 
     python tools/merge_osr.py --dry-run
     python tools/merge_osr.py
 
-ONE NAME, SEVERAL DIFFERENT PICTURES. Records are matched to the catalogue by name, and
-two workbook rows can share a name while showing different pictures ("ABCRC-1
+ONE NAME, SEVERAL DIFFERENT PICTURES. Records are matched to the catalogue by name,
+and two workbook rows can share a name while showing different pictures ("ABCRC-1
 Dinitroso Impurity" appears on two sheets, once with the dinitroso compound and once
 with a reused mono-nitroso picture). Taking whichever record happens to come first
-would make the result depend on sheet order. Instead: if the readings differ, keep only
-those carrying the number of N-nitroso groups the NAME implies (groups_from_name, the
-same rule fetch_structures.py uses); if exactly one reading survives, use it; otherwise
-take no picture, keep our structure and flag the row.
+would make the result depend on sheet order. Instead: if the readings differ, keep
+only those carrying the number of N-nitroso groups the NAME implies
+(groups_from_name, the same rule fetch_structures.py uses); if exactly one reading
+survives, use it; otherwise take no picture, keep our structure and flag the row.
 
-RUN IT ONCE, ON THE OUTPUT OF fetch_structures.py. Taking an image overwrites the row
-and marks it "medium" confidence. Run again on that output, the "medium" makes this tool
-protect the earlier image reading as if it were our own structure, so a corrected
-picture can never replace a wrong one. The tool refuses to run on merged data.
+RUN IT ONCE, ON THE OUTPUT OF fetch_structures.py. The tool refuses to run on data
+it has already merged, so that a corrected picture can never be blocked by an
+earlier reading of a wrong one.
 """
 
 from __future__ import annotations
@@ -59,8 +73,18 @@ RDLogger.DisableLog("rdApp.*")
 OSR = ROOT / "data" / "osr_results.json"
 RESULTS = ROOT / "data" / "resolved_structures.json"
 
-TAKE_IMAGE_WHEN = {"low", "conflict", "unresolved", None}
 N_NITROSO = Chem.MolFromSmarts("[#7][#7]=[O]")
+
+
+def inchikey(smiles: str | None) -> str | None:
+    mol = Chem.MolFromSmiles(smiles) if smiles else None
+    return Chem.MolToInchiKey(mol) if mol else None
+
+
+def same_structure(a: str | None, b: str | None) -> bool:
+    """Same molecule? Compared on the full InChIKey, so tautomer-free and canonical."""
+    ka, kb = inchikey(a), inchikey(b)
+    return ka is not None and ka == kb
 
 
 def nitroso_count(smiles: str) -> int | None:
@@ -124,32 +148,25 @@ def main() -> int:
         if how == "name_nitroso_count":
             stats["several different pictures, chosen by the name's nitroso count"] += 1
 
-        confidence = row.get("confidence") if row.get("scored") else None
-        take_image = confidence in TAKE_IMAGE_WHEN or not row.get("smiles")
-
-        # Independent tiebreak: the workbook's own category column.
-        sheet_cat = str(osr.get("sheet_potency_category") or "").strip()
-        corroborated = False
-        if sheet_cat.isdigit():
-            ref = int(sheet_cat)
-            if osr.get("osr_category") == ref and row.get("category") != ref:
-                take_image = corroborated = True
-                stats["image corroborated by the workbook"] += 1
-            elif row.get("category") == ref and osr.get("osr_category") != ref:
-                take_image = False   # we are backed up; recognition misread it
-                stats["our structure corroborated by the workbook"] += 1
-
-        if not take_image:
-            # Keep our structure, but record that the image said something different.
-            if osr["verdict"] == "differ":
-                row["image_disagrees"] = (
-                    f"Optical recognition of the vendor's drawing gives Category "
-                    f"{osr.get('osr_category')} rather than {row.get('category')}. "
-                    "Our structure is kept because it is CAS-verified. Worth a look.")
-                flagged.append(row)
-                stats["kept ours, image disagrees (flagged)"] += 1
+        # A CAS number means we can check the drawing against an exact record.
+        if row.get("confidence") == "high" and row.get("smiles"):
+            if same_structure(row["smiles"], osr["osr_smiles"]):
+                # Same molecule. Keep PubChem's copy: no optical reading error.
+                row["structure_basis"] = "cas_verified_drawing_agrees"
+                stats["CAS-verified, drawing agrees (kept PubChem)"] += 1
             else:
-                stats["kept ours, image agrees"] += 1
+                # One of the two is wrong and we cannot tell which. Score neither.
+                row["needs_review"] = (
+                    "The vendor's drawing and the CAS lookup give different molecules. "
+                    f"Optical recognition of {osr['image']} reads as "
+                    f"{osr['osr_smiles']} (Category {osr.get('osr_category')}); the CAS "
+                    f"resolves to {row['smiles']} (Category {row.get('category')}). "
+                    "Not scored pending manual review.")
+                row["structure_basis"] = "conflict_needs_review"
+                row |= {"scored": False, "category": None, "ai_ng_day": None,
+                        "potency_score": None, "factors": [], "triage_exit": None}
+                flagged.append(row)
+                stats["CAS-verified, drawing DISAGREES (flagged, unscored)"] += 1
             continue
 
         before_cat = row.get("category")
@@ -158,12 +175,12 @@ def main() -> int:
         row["smiles"] = osr["osr_smiles"]
         row["method"] = "image_recognition"
         row["confidence"] = "medium"      # a read drawing, never treated as verified
+        row["structure_basis"] = "drawing_only"
         row["structure_note"] = (
-            f"Read from the workbook's structure image ({osr['image']}) by DECIMER "
-            "optical recognition."
-            + (" The workbook's own potency category backs this reading against our "
-               "earlier structure." if corroborated
-               else " Not a verified lookup; confirm before relying on it."))
+            f"Read from the vendor's structure drawing ({osr['image']}) by DECIMER "
+            "optical recognition. No CAS number was available to cross-check it "
+            "against, so this is the vendor's molecule as read, not a verified "
+            "lookup. Confirm before relying on it.")
         row.pop("candidates", None)
         row.pop("n_candidates", None)
         row.pop("issue", None)
@@ -188,13 +205,33 @@ def main() -> int:
                 stats["  ... category changed"] += 1
                 changes.append((row["impurity_name"], before_cat, result.category))
         else:
-            row |= {"scored": False, "issue": result.not_applicable_reason}
+            # Clear the scoring the inferred structure left behind. Without this the
+            # row keeps a category belonging to a molecule we have just replaced.
+            row |= {"scored": False, "issue": result.not_applicable_reason,
+                    "category": None, "ai_ng_day": None, "potency_score": None,
+                    "factors": [], "triage_exit": None}
             stats["image read but CPCA does not apply"] += 1
 
         pub = fda.lookup(row["impurity_name"])
         row["final_ai_ng_day"] = pub.ai_ng_day if pub else row.get("ai_ng_day")
         row["final_basis"] = f"fda_{pub.basis}" if pub else "cpca_prediction"
 
+    # Every row says plainly where its structure came from.
+    BASIS = {"cas_lookup": "cas_verified", "image_recognition": "drawing_only",
+             "parent_nitrosation": "inferred_from_parent"}
+    for row in rows:
+        if row.get("structure_basis"):
+            continue
+        row["structure_basis"] = (BASIS.get(row.get("method"), "unresolved")
+                                  if row.get("smiles") else "unresolved")
+    basis = Counter(r["structure_basis"] for r in rows)
+
+    print("=" * 72)
+    print("  STRUCTURE PROVENANCE, ALL ROWS")
+    print("=" * 72)
+    for key, n in basis.most_common():
+        print(f"    {key:<44} {n:>4}")
+    print()
     print("=" * 72)
     print("  MERGE SUMMARY")
     print("=" * 72)
@@ -210,8 +247,8 @@ def main() -> int:
         print()
 
     if flagged:
-        print(f"  {len(flagged)} CAS-verified rows where the image disagrees "
-              f"(kept ours, flagged for review):")
+        print(f"  {len(flagged)} rows flagged for manual review "
+              f"(drawing and CAS lookup disagree, left unscored):")
         for row in flagged[:10]:
             print(f"    {row['impurity_name'][:60]}")
         print()
