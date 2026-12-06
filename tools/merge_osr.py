@@ -16,7 +16,7 @@ Order of preference:
      They differ -> take neither. Flag the row and score nothing, because one of
                     the two is wrong and only a chemist can say which.
   2. No CAS, drawing present -> use the drawing. There is nothing to check it
-     against, so it is marked image_only and stays open to review.
+     against, so it is marked drawing_only and stays open to review.
   3. No drawing -> unchanged by this tool. A CAS keeps its PubChem structure; with
      neither, the row keeps the structure inferred from its parent drug.
 
@@ -165,6 +165,12 @@ def main() -> int:
                 row["structure_basis"] = "conflict_needs_review"
                 row |= {"scored": False, "category": None, "ai_ng_day": None,
                         "potency_score": None, "factors": [], "triage_exit": None}
+                # The governing limit goes with the score. A limit FDA publishes
+                # under this name still stands; a CPCA prediction for a structure
+                # we have just declined to choose does not.
+                pub = fda.lookup(row["impurity_name"])
+                row["final_ai_ng_day"] = pub.ai_ng_day if pub else None
+                row["final_basis"] = f"fda_{pub.basis}" if pub else None
                 flagged.append(row)
                 stats["CAS-verified, drawing DISAGREES (flagged, unscored)"] += 1
             continue
@@ -214,7 +220,14 @@ def main() -> int:
 
         pub = fda.lookup(row["impurity_name"])
         row["final_ai_ng_day"] = pub.ai_ng_day if pub else row.get("ai_ng_day")
-        row["final_basis"] = f"fda_{pub.basis}" if pub else "cpca_prediction"
+        if pub:
+            row["final_basis"] = f"fda_{pub.basis}"
+        else:
+            # Only call it a CPCA prediction when there is a prediction. A drawing
+            # that read as out of scope cleared the category just above, so labelling
+            # the row "cpca_prediction" would name a basis for a limit it does not
+            # have, which is what let an unscoreable row look scored before.
+            row["final_basis"] = "cpca_prediction" if row.get("scored") else None
 
     # Every row says plainly where its structure came from.
     BASIS = {"cas_lookup": "cas_verified", "image_recognition": "drawing_only",
@@ -258,7 +271,7 @@ def main() -> int:
     else:
         RESULTS.write_text(json.dumps(rows, indent=1), encoding="utf-8")
         print(f"  updated {RESULTS.relative_to(ROOT)}")
-        print("  next: python tools/export_tables.py")
+        print("  next: python tools/export_report.py")
     return 0
 
 

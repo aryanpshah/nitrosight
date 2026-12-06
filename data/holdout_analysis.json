@@ -1405,7 +1405,7 @@
  },
  {
   "name": "N-Nitroso-Pseudoephedrine",
-  "smiles": "CC(C(C1=CC=CC=C1)O)N(C)N=O",
+  "smiles": "C[C@@H]([C@@H](O)c1ccccc1)N(C)N=O",
   "published_category": 4,
   "date_added": null,
   "confidence": "high",

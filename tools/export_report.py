@@ -83,7 +83,10 @@ def flatten(row: dict) -> dict:
         "named_smiles": row.get("named_smiles", "") or "",
         "named_category": row.get("named_category", "") or "",
         "named_ai_ng_day": row.get("named_ai_ng_day", "") or "",
-        "needs_review": "yes" if any(f.get("uncertain") for f in factors) else "",
+        # Also set when the drawing and the CAS lookup disagree. The full text of
+        # that conflict is in resolved_structures.json.
+        "needs_review": "yes" if (row.get("needs_review")
+                                  or any(f.get("uncertain") for f in factors)) else "",
         "smiles": row.get("smiles", "") or "",
         "issue": row.get("issue", ""),
     }
@@ -138,6 +141,8 @@ def main() -> int:
     print(f"    containing a [needs review] factor: {flagged}")
     print()
     print(f"  unresolved / conflict       : {conf['unresolved'] + conf['conflict']}")
+    held = sum(1 for r in rows if r.get("structure_basis") == "conflict_needs_review")
+    print(f"  drawing and CAS disagree    : {held}  (unscored, awaiting review)")
     print(f"\n  wrote {len(selected)} rows to {out.relative_to(ROOT)}")
     return 0
 

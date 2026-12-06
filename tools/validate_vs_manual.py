@@ -88,7 +88,8 @@ def main() -> int:
     structures = {
         r["impurity_name"]: r.get("smiles")
         for r in json.loads(RESULTS.read_text(encoding="utf-8"))
-        if r.get("smiles")
+        # Rows held out pending adjudication are not compared, as elsewhere.
+        if r.get("smiles") and r.get("structure_basis") != "conflict_needs_review"
     }
     for r in manual_rows:
         r["smiles"] = structures.get(r["name"])

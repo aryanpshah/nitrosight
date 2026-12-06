@@ -68,6 +68,11 @@ def main() -> int:
         smiles = row.get("smiles")
         if not smiles:
             continue
+        # merge_osr.py left this row unscored on purpose: its drawing and its CAS
+        # lookup give different molecules. Re-scoring the CAS structure here would
+        # quietly undo that, so the row is left exactly as it is.
+        if row.get("structure_basis") == "conflict_needs_review":
+            continue
 
         for field in SCORE_FIELDS + LIMIT_FIELDS:
             row.pop(field, None)

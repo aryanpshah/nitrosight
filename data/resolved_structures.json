@@ -77,7 +77,7 @@
   "smiles": "NC1=NC2NC=NC2C(N(N=O)C2CC2)=N1",
   "selected_by": "only_candidate",
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction",
+  "final_basis": null,
   "structure_basis": "drawing_only",
   "structure_note": "Read from the vendor's structure drawing (unnamed__ABCRC-1-Nitroso-Impurity-1.png) by DECIMER optical recognition. No CAS number was available to cross-check it against, so this is the vendor's molecule as read, not a verified lookup. Confirm before relying on it.",
   "issue": "Site 1: an alpha-carbon is double bonded to a heteroatom (N-nitrosamide / urea / guanidine); CPCA does not apply to this site (section IV.C)"
@@ -106,7 +106,7 @@
   "smiles": "Nc1nc(NC2CC2)c2ncn(N=O)c2n1",
   "selected_by": "only_candidate",
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction",
+  "final_basis": null,
   "structure_basis": "drawing_only",
   "structure_note": "Read from the vendor's structure drawing (unnamed__ABCRC-1-Nitroso-Impurity-2.png) by DECIMER optical recognition. No CAS number was available to cross-check it against, so this is the vendor's molecule as read, not a verified lookup. Confirm before relying on it.",
   "issue": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
@@ -709,7 +709,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Dasatinib",
@@ -1145,7 +1145,7 @@
   "smiles": "CN1CCCC1Cc1cn(N=O)c2ccc(CCS(=O)(=O)c3ccccc3)cc12",
   "selected_by": "only_candidate",
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction",
+  "final_basis": null,
   "structure_basis": "drawing_only",
   "structure_note": "Read from the vendor's structure drawing (unnamed__Eletriptan-Nitroso-Impurity.png) by DECIMER optical recognition. No CAS number was available to cross-check it against, so this is the vendor's molecule as read, not a verified lookup. Confirm before relying on it.",
   "issue": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
@@ -1264,7 +1264,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Ezetimibe",
@@ -1286,7 +1286,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Fomepizole",
@@ -1308,7 +1308,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Frovatriptan",
@@ -1334,7 +1334,7 @@
   "smiles": "CN[C@@H]1CCc2c(c3cc(C(N)=O)ccc3n2N=O)C1",
   "selected_by": "only_candidate",
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction",
+  "final_basis": null,
   "structure_basis": "drawing_only",
   "structure_note": "Read from the vendor's structure drawing (unnamed__Frovatriptan-Nitroso-Impurity-1.png) by DECIMER optical recognition. No CAS number was available to cross-check it against, so this is the vendor's molecule as read, not a verified lookup. Confirm before relying on it.",
   "issue": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
@@ -1423,7 +1423,7 @@
   "smiles": "CN1[C@@H]2CCC[C@H]1C[C@H](N(N=O)C(=O)c1nn(C)c3ccccc13)C2",
   "selected_by": "only_candidate",
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction",
+  "final_basis": null,
   "structure_basis": "drawing_only",
   "structure_note": "Read from the vendor's structure drawing (unnamed__Granisetron-Nitroso-Impurity.png) by DECIMER optical recognition. No CAS number was available to cross-check it against, so this is the vendor's molecule as read, not a verified lookup. Confirm before relying on it.",
   "issue": "Site 1: an alpha-carbon is double bonded to a heteroatom (N-nitrosamide / urea / guanidine); CPCA does not apply to this site (section IV.C)"
@@ -1623,7 +1623,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Irbesartan",
@@ -1718,7 +1718,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Lansoprazole",
@@ -1740,7 +1740,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Lapatinib",
@@ -1821,7 +1821,7 @@
   "smiles": "CN1c2c(n(N=O)c(N)nc2=O)NC[C@@H]1CNc1ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc1",
   "selected_by": "worst_case",
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction",
+  "final_basis": null,
   "structure_basis": "drawing_only",
   "structure_note": "Read from the vendor's structure drawing (unnamed__Levomefolate-Nitroso-Impurity-1.png) by DECIMER optical recognition. No CAS number was available to cross-check it against, so this is the vendor's molecule as read, not a verified lookup. Confirm before relying on it.",
   "issue": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
@@ -1911,7 +1911,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Linagliptin",
@@ -2013,48 +2013,24 @@
   "cas": "N/A",
   "impurity_name": "methyl (Z)-3-(((4-(2-(4-methylpiperazin-1-yl)-N-nitrosoacetamido)phenyl)amino)(phenyl)methylene)-2-oxoindoline-6-carboxylate",
   "catalogue_no": "VE009404",
-  "method": "parent_nitrosation",
-  "confidence": "medium",
+  "method": "manual_review",
+  "confidence": "high",
   "parent_smiles": "CN1CCN(CC1)CC(=O)N(C)C2=CC=C(C=C2)N=C(C3=CC=CC=C3)C4=C(NC5=C4C=CC(=C5)C(=O)OC)O",
   "parent_cid": 135423438,
   "n_nitroso_groups": 1,
-  "n_candidates": 1,
-  "routes": [
-   "tertiary_demethylation"
-  ],
-  "candidates": [
-   {
-    "smiles": "COC(=O)c1ccc2c(C(=Nc3ccc(N(C)C(=O)CN4CCN(N=O)CC4)cc3)c3ccccc3)c(O)[nH]c2c1",
-    "site": "N1 between chain C and ring C and ring C (in ring)",
-    "route": "tertiary_demethylation"
-   }
-  ],
-  "scored": true,
-  "scored_smiles": "COC(=O)c1ccc2c(C(=Nc3ccc(N(C)C(=O)CN4CCN(N=O)CC4)cc3)c3ccccc3)c(O)[nH]c2c1",
-  "category": 3,
-  "ai_ng_day": 400.0,
-  "potency_score": 3,
-  "factors": [
-   {
-    "name": "alpha-Hydrogen Score",
-    "score": 1,
-    "reference": "Table A",
-    "uncertain": false
-   },
-   {
-    "name": "N-nitroso group in a 6-membered ring",
-    "score": 2,
-    "reference": "Table B",
-    "uncertain": false
-   }
-  ],
-  "triage_exit": null,
-  "warnings": [],
-  "smiles": "COC(=O)c1ccc2c(C(=Nc3ccc(N(C)C(=O)CN4CCN(N=O)CC4)cc3)c3ccccc3)c(O)[nH]c2c1",
-  "selected_by": "only_candidate",
-  "final_ai_ng_day": 400.0,
-  "final_basis": "cpca_prediction",
-  "structure_basis": "inferred_from_parent"
+  "scored_smiles": "COC(=O)c1ccc2c(C(=Nc3ccc(N(N=O)C(=O)CN4CCN(C)CC4)cc3)c3ccccc3)c(O)[nH]c2c1",
+  "smiles": "COC(=O)c1ccc2c(C(=Nc3ccc(N(N=O)C(=O)CN4CCN(C)CC4)cc3)c3ccccc3)c(O)[nH]c2c1",
+  "final_ai_ng_day": null,
+  "final_basis": null,
+  "structure_basis": "manual_review",
+  "structure_note": "Nitroso position corrected by co-author manual review (M. Ali Hassan). The inferred structure placed the N-nitroso group on the piperazine nitrogen; the group is on the anilide nitrogen, which puts the site out of CPCA scope because an alpha-carbon is double bonded to a heteroatom. Molecular formula C30H30N6O5 is unchanged by the correction.",
+  "scored": false,
+  "issue": "Site 1: an alpha-carbon is double bonded to a heteroatom (N-nitrosamide / urea / guanidine); CPCA does not apply to this site (section IV.C)",
+  "category": null,
+  "ai_ng_day": null,
+  "potency_score": null,
+  "factors": [],
+  "triage_exit": null
  },
  {
   "parent_drug": "Enzalutamide",
@@ -2607,7 +2583,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Bisoprolol",
@@ -4163,62 +4139,24 @@
   "cas": "N/A",
   "impurity_name": "N-Nitroso Afatinib",
   "catalogue_no": "VE0020299",
-  "method": "parent_nitrosation",
-  "confidence": "low",
+  "method": "manual_review",
+  "confidence": "high",
   "parent_smiles": "CN(C)C/C=C/C(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)O[C@H]4CCOC4",
   "parent_cid": 10184653,
   "n_nitroso_groups": 1,
-  "n_candidates": 2,
-  "routes": [
-   "secondary_amine",
-   "tertiary_demethylation"
-  ],
-  "candidates": [
-   {
-    "smiles": "CN(C)C/C=C/C(=O)Nc1cc2c(N(N=O)c3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1",
-    "site": "N19 between aromatic C and aromatic C",
-    "route": "secondary_amine"
-   },
-   {
-    "smiles": "CN(C/C=C/C(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1)N=O",
-    "site": "N1 between chain C and chain C and chain C",
-    "route": "tertiary_demethylation"
-   }
-  ],
-  "issue": "2 possible nitrosation sites; cannot tell which one the vendor's name refers to. Worst case reported.",
-  "scored": true,
-  "scored_smiles": "CN(C/C=C/C(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1)N=O",
-  "category": 2,
-  "ai_ng_day": 100.0,
-  "potency_score": 2,
-  "factors": [
-   {
-    "name": "alpha-Hydrogen Score",
-    "score": 1,
-    "reference": "Table A",
-    "uncertain": false
-   },
-   {
-    "name": "Electron-withdrawing group bonded to alpha-carbon on one side",
-    "score": 1,
-    "reference": "Table B",
-    "uncertain": true
-   }
-  ],
-  "triage_exit": null,
-  "warnings": [],
-  "smiles": "CN(C/C=C/C(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1)N=O",
-  "selected_by": "worst_case",
-  "named_route": "secondary_amine",
-  "named_site": "N19 between aromatic C and aromatic C",
-  "named_smiles": "CN(C)C/C=C/C(=O)Nc1cc2c(N(N=O)c3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1",
-  "named_scored": true,
-  "named_differs_from_reported": true,
-  "named_category": 5,
-  "named_ai_ng_day": 1500.0,
-  "final_ai_ng_day": 100.0,
+  "scored_smiles": "CN(C)C/C=C/C(=O)Nc1cc2c(N(N=O)c3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1",
+  "smiles": "CN(C)C/C=C/C(=O)Nc1cc2c(N(N=O)c3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1",
+  "final_ai_ng_day": 1500.0,
   "final_basis": "cpca_prediction",
-  "structure_basis": "inferred_from_parent"
+  "structure_basis": "manual_review",
+  "structure_note": "Structure corrected by co-author manual review (M. Ali Hassan). The inferred structure demethylated the dimethylamino group, which collapsed this entry onto VE0020300 at 500.92 g/mol. The N-nitroso group is on the anilino nitrogen with the dimethylamino group intact, 514.95 g/mol, which is a distinct compound from VE0020300.",
+  "scored": true,
+  "category": 5,
+  "ai_ng_day": 1500.0,
+  "potency_score": null,
+  "factors": [],
+  "triage_exit": "No hydrogens on either alpha-carbon (Figure 1, gate 1)",
+  "warnings": []
  },
  {
   "parent_drug": "Flupirtine",
@@ -4320,7 +4258,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Alogliptin",
@@ -6409,7 +6347,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Candesartan Cilexetil",
@@ -6522,7 +6460,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Carteolol",
@@ -7283,7 +7221,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Cyproheptadine",
@@ -7813,7 +7751,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Dalbavancin",
@@ -8802,7 +8740,7 @@
   "smiles": "CN(C)CCc1cn(N=O)c2ccc(CS(=O)(=O)N(C)N=O)cc12",
   "selected_by": "only_candidate",
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction",
+  "final_basis": null,
   "structure_basis": "drawing_only",
   "structure_note": "Read from the vendor's structure drawing (unnamed__N-Nitroso-Desmethyl-N-Nitroso-Sumatriptan-Impuri.png) by DECIMER optical recognition. No CAS number was available to cross-check it against, so this is the vendor's molecule as read, not a verified lookup. Confirm before relying on it.",
   "issue": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
@@ -9635,7 +9573,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Domperidone",
@@ -9657,7 +9595,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Donepezil",
@@ -10461,7 +10399,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Etifoxine",
@@ -10554,7 +10492,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Felodipine",
@@ -10718,7 +10656,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Finasteride",
@@ -11752,7 +11690,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Hydrochlorothiazide",
@@ -11964,7 +11902,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Imidazole",
@@ -11985,7 +11923,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Carbamazepine",
@@ -13411,7 +13349,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Melphalan",
@@ -13581,7 +13519,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Metformin",
@@ -13914,7 +13852,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Migalastat",
@@ -14774,22 +14712,22 @@
   "cas": "2703749-87-3",
   "impurity_name": "N-Nitroso Naphazoline",
   "catalogue_no": "VE0011181",
-  "smiles": "C1CN(/C(=C/C2=CC=CC3=CC=CC=C32)/N1)N=O",
-  "method": "cas_lookup",
+  "smiles": "O=NN1CCN=C1Cc1cccc2ccccc12",
+  "method": "manual_review",
   "confidence": "high",
   "pubchem_cid": 169444592,
+  "scored_smiles": "O=NN1CCN=C1Cc1cccc2ccccc12",
+  "final_ai_ng_day": null,
+  "final_basis": null,
+  "structure_basis": "drawing_adjudicated",
+  "structure_note": "Structure conflict adjudicated in favour of the vendor's drawing. The CAS lookup for 2703749-87-3 returns PubChem CID 169444592, named (2E)-2-(naphthalen-1-ylmethylidene)-1-nitrosoimidazolidine: an exocyclic methylidene rather than naphazoline's methylene linker, so it is not an N-nitroso naphazoline. The drawing retains the 2-(naphthalen-1-ylmethyl) imidazoline of the parent drug and is adopted.",
   "scored": false,
-  "scored_smiles": "C1CN(/C(=C/C2=CC=CC3=CC=CC=C32)/N1)N=O",
+  "issue": "Site 1: an alpha-carbon is double bonded to a heteroatom (N-nitrosamide / urea / guanidine); CPCA does not apply to this site (section IV.C)",
   "category": null,
   "ai_ng_day": null,
   "potency_score": null,
   "factors": [],
-  "triage_exit": null,
-  "warnings": [],
-  "final_ai_ng_day": 1500.0,
-  "final_basis": "cpca_prediction",
-  "needs_review": "The vendor's drawing and the CAS lookup give different molecules. Optical recognition of unnamed__N-Nitroso-Naphazoline.png reads as O=NN1CCN=C1Cc1cccc2ccccc12 (Category None); the CAS resolves to C1CN(/C(=C/C2=CC=CC3=CC=CC=C32)/N1)N=O (Category 4). Not scored pending manual review.",
-  "structure_basis": "conflict_needs_review"
+  "triage_exit": null
  },
  {
   "parent_drug": "Naratriptan",
@@ -15770,7 +15708,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Oseltamivir",
@@ -17033,7 +16971,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Metformin",
@@ -17366,7 +17304,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Migalastat",
@@ -18226,22 +18164,22 @@
   "cas": "2703749-87-3",
   "impurity_name": "N-Nitroso Naphazoline",
   "catalogue_no": "VE0011181",
-  "smiles": "C1CN(/C(=C/C2=CC=CC3=CC=CC=C32)/N1)N=O",
-  "method": "cas_lookup",
+  "smiles": "O=NN1CCN=C1Cc1cccc2ccccc12",
+  "method": "manual_review",
   "confidence": "high",
   "pubchem_cid": 169444592,
+  "scored_smiles": "O=NN1CCN=C1Cc1cccc2ccccc12",
+  "final_ai_ng_day": null,
+  "final_basis": null,
+  "structure_basis": "drawing_adjudicated",
+  "structure_note": "Structure conflict adjudicated in favour of the vendor's drawing. The CAS lookup for 2703749-87-3 returns PubChem CID 169444592, named (2E)-2-(naphthalen-1-ylmethylidene)-1-nitrosoimidazolidine: an exocyclic methylidene rather than naphazoline's methylene linker, so it is not an N-nitroso naphazoline. The drawing retains the 2-(naphthalen-1-ylmethyl) imidazoline of the parent drug and is adopted.",
   "scored": false,
-  "scored_smiles": "C1CN(/C(=C/C2=CC=CC3=CC=CC=C32)/N1)N=O",
+  "issue": "Site 1: an alpha-carbon is double bonded to a heteroatom (N-nitrosamide / urea / guanidine); CPCA does not apply to this site (section IV.C)",
   "category": null,
   "ai_ng_day": null,
   "potency_score": null,
   "factors": [],
-  "triage_exit": null,
-  "warnings": [],
-  "final_ai_ng_day": 1500.0,
-  "final_basis": "cpca_prediction",
-  "needs_review": "The vendor's drawing and the CAS lookup give different molecules. Optical recognition of unnamed__N-Nitroso-Naphazoline.png reads as O=NN1CCN=C1Cc1cccc2ccccc12 (Category None); the CAS resolves to C1CN(/C(=C/C2=CC=CC3=CC=CC=C32)/N1)N=O (Category 4). Not scored pending manual review.",
-  "structure_basis": "conflict_needs_review"
+  "triage_exit": null
  },
  {
   "parent_drug": "Naratriptan",
@@ -19222,7 +19160,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Oseltamivir",
@@ -21089,7 +21027,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Rotigotine",
@@ -25049,26 +24987,39 @@
   "cas": "1850-88-0",
   "impurity_name": "N-Nitroso-Pseudoephedrine",
   "catalogue_no": "VE007671",
-  "smiles": "CC(C(C1=CC=CC=C1)O)N(C)N=O",
-  "method": "cas_lookup",
+  "smiles": "C[C@@H]([C@@H](O)c1ccccc1)N(C)N=O",
+  "method": "manual_review",
   "confidence": "high",
   "pubchem_cid": 28638,
-  "scored": false,
-  "scored_smiles": "CC(C(C1=CC=CC=C1)O)N(C)N=O",
-  "category": null,
-  "ai_ng_day": null,
-  "potency_score": null,
-  "factors": [],
-  "triage_exit": null,
-  "warnings": [],
+  "scored_smiles": "C[C@@H]([C@@H](O)c1ccccc1)N(C)N=O",
   "published_name": "N-nitroso-pseudoephedrine",
   "published_ai_ng_day": 1500.0,
   "published_category": 4,
   "published_basis": "published",
   "final_ai_ng_day": 1500.0,
   "final_basis": "fda_published",
-  "needs_review": "The vendor's drawing and the CAS lookup give different molecules. Optical recognition of unnamed__N-Nitroso-Pseudoephedrine.png reads as C[C@@H]([C@@H](O)c1ccccc1)N(C)N=O (Category 4); the CAS resolves to CC(C(C1=CC=CC=C1)O)N(C)N=O (Category 4). Not scored pending manual review.",
-  "structure_basis": "conflict_needs_review"
+  "structure_basis": "cas_verified_drawing_agrees",
+  "structure_note": "Recorded as a conflict only because the CAS lookup returns a stereochemically unspecified SMILES while the vendor's drawing specifies (1S,2S). Both give the same constitution and the same skeletal InChIKey (ZVTOLKAVCZXHFM) and both score Category 4. Pseudoephedrine is by definition the (1S,2S) diastereomer, so the drawing's stereochemistry is adopted.",
+  "scored": true,
+  "category": 4,
+  "ai_ng_day": 1500.0,
+  "potency_score": 4,
+  "factors": [
+   {
+    "name": "alpha-Hydrogen Score",
+    "score": 3,
+    "reference": "Table A",
+    "uncertain": false
+   },
+   {
+    "name": "Hydroxyl group bonded to beta-carbon on one side",
+    "score": 1,
+    "reference": "Table B",
+    "uncertain": false
+   }
+  ],
+  "triage_exit": null,
+  "warnings": []
  },
  {
   "parent_drug": "Tacrolimus",
@@ -26679,7 +26630,7 @@
   "smiles": "CN(C)CCc1cn(N=O)c2ccc(CS(=O)(=O)N3CCCC3)cc12",
   "selected_by": "only_candidate",
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction",
+  "final_basis": null,
   "structure_basis": "drawing_only",
   "structure_note": "Read from the vendor's structure drawing (unnamed__N-N-dimethyl-2-1-nitroso-5-pyrrolidin-1-ylsulfon.png) by DECIMER optical recognition. No CAS number was available to cross-check it against, so this is the vendor's molecule as read, not a verified lookup. Confirm before relying on it.",
   "issue": "Site 1: N-nitroso group is within an aromatic ring; CPCA does not apply to this site (section IV.C)"
@@ -30834,7 +30785,7 @@
   "smiles": "Nc1nc(CC(=O)N(N=O)c2ccc(CCNC[C@H](O)c3ccccc3)cc2)cs1",
   "selected_by": "only_candidate",
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction",
+  "final_basis": null,
   "structure_basis": "drawing_only",
   "structure_note": "Read from the vendor's structure drawing (unnamed__R-2-2-aminothiazol-4-yl-N-4-2-2-hydroxy-2-phenyl.png) by DECIMER optical recognition. No CAS number was available to cross-check it against, so this is the vendor's molecule as read, not a verified lookup. Confirm before relying on it.",
   "issue": "Site 1: an alpha-carbon is double bonded to a heteroatom (N-nitrosamide / urea / guanidine); CPCA does not apply to this site (section IV.C)"
@@ -30917,7 +30868,7 @@
   "smiles": "O=NN(CCc1ccc([N+](=O)[O-])cc1)C(=O)[C@H](O)c1ccccc1",
   "selected_by": "only_candidate",
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction",
+  "final_basis": null,
   "structure_basis": "drawing_only",
   "structure_note": "Read from the vendor's structure drawing (unnamed__R-2-hydroxy-N-4-nitrophenethyl-N-nitroso-2-pheny.png) by DECIMER optical recognition. No CAS number was available to cross-check it against, so this is the vendor's molecule as read, not a verified lookup. Confirm before relying on it.",
   "issue": "Site 1: an alpha-carbon is double bonded to a heteroatom (N-nitrosamide / urea / guanidine); CPCA does not apply to this site (section IV.C)"
@@ -33002,7 +32953,7 @@
   "factors": [],
   "triage_exit": null,
   "final_ai_ng_day": null,
-  "final_basis": "cpca_prediction"
+  "final_basis": null
  },
  {
   "parent_drug": "Telmisartan",

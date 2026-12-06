@@ -2450,7 +2450,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0437",
+  "id": "R0438",
   "name": "N-Nitroso Tofacitinib",
   "smiles": "C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(N=O)c1ncnc2[nH]ccc12",
   "verdict": "features differ",
@@ -2477,7 +2477,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0438",
+  "id": "R0439",
   "name": "N-Nitroso Tofacitinib Impurity 2",
   "smiles": "C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(N=O)c1ncnc2[nH]ccc12",
   "verdict": "features differ",
@@ -2504,7 +2504,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0439",
+  "id": "R0069",
   "name": "N-Nitroso Tofacitinib Impurity 6",
   "smiles": "C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(N=O)c1ncnc2[nH]ccc12",
   "verdict": "features differ",
@@ -2648,7 +2648,7 @@
   "our_reason": "alpha-hydrogen pattern 3,3 does not appear in Table A; this structure is outside the CPCA's defined scope and needs expert review"
  },
  {
-  "id": "R0476",
+  "id": "R0306",
   "name": "N-Nitroso-Lisinopril-D5",
   "smiles": "NCCCC[C@@H](C(=O)N1CCC[C@H]1C(=O)O)N(N=O)[C@@H](CCc1ccccc1)C(=O)O",
   "verdict": "features differ",
@@ -2746,7 +2746,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0519",
+  "id": "R0470",
   "name": "N-Nitrosodimethylamine-\u00b9\u00b3C\u2082D6",
   "smiles": "CN(C)N=O",
   "verdict": "we declined",
@@ -2795,7 +2795,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0558",
+  "id": "R0108",
   "name": "Nitroso Amlodipine Impurity",
   "smiles": "CCOC(=O)C1=C(COCCN)N(N=O)C(C)=C(C(=O)OC)C1c1ccccc1Cl",
   "verdict": "features differ",
@@ -2817,7 +2817,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0559",
+  "id": "R0108",
   "name": "Nitroso Amlodipine Impurity B",
   "smiles": "CCOC(=O)C1=C(COCCN)N(N=O)C(C)=C(C(=O)OC)C1c1ccccc1Cl",
   "verdict": "features differ",
@@ -2871,7 +2871,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0573",
+  "id": "R0108",
   "name": "Nitroso Phthaloyl Amlodipine",
   "smiles": "CCOC(=O)C1=C(COCCN)N(N=O)C(C)=C(C(=O)OC)C1c1ccccc1Cl",
   "verdict": "features differ",
@@ -2937,7 +2937,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0591",
+  "id": "R0590",
   "name": "Primaquine Nitroso Impurity (2HCl Salt)",
   "smiles": "COc1cc(N(N=O)C(C)CCCN)c2ncccc2c1",
   "verdict": "features differ",
@@ -2959,7 +2959,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0610",
+  "id": "R0612",
   "name": "Selumetinib Nitroso Impurity-1",
   "smiles": "Cn1cnc2c(F)c(N(N=O)c3ccc(Br)cc3Cl)c(C(=O)NOCCO)cc21",
   "verdict": "features differ",
@@ -2981,7 +2981,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0611",
+  "id": "R0613",
   "name": "Selumetinib Nitroso Impurity-2",
   "smiles": "Cn1cnc2c(F)c(N(N=O)c3ccc(Br)cc3Cl)c(C(=O)NOCCO)cc21",
   "verdict": "features differ",
@@ -3003,7 +3003,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0612",
+  "id": "R0610",
   "name": "Selumetinib Nitroso Impurity-3",
   "smiles": "Cn1cnc2c(F)c(N(N=O)c3ccc(Br)cc3Cl)c(C(=O)NOCCO)cc21",
   "verdict": "features differ",
@@ -3025,7 +3025,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0613",
+  "id": "R0610",
   "name": "Selumetinib Nitroso Impurity-4",
   "smiles": "Cn1cnc2c(F)c(N(N=O)c3ccc(Br)cc3Cl)c(C(=O)NOCCO)cc21",
   "verdict": "features differ",
@@ -3091,7 +3091,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0617",
+  "id": "R0616",
   "name": "Ticagrelor Nitroso Impurity 2",
   "smiles": "CCCSc1nc(N(N=O)[C@@H]2C[C@H]2c2ccc(F)c(F)c2)c2nnn([C@@H]3C[C@H](OCCO)[C@@H](O)[C@H]3O)c2n1",
   "verdict": "features differ",
@@ -3113,7 +3113,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0628",
+  "id": "R0069",
   "name": "(3R,4R)-1-Nitroso Tofacitinib",
   "smiles": "C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(N=O)c1ncnc2[nH]ccc12",
   "verdict": "features differ",
@@ -3171,7 +3171,7 @@
   "our_confidence": "high"
  },
  {
-  "id": "R0666",
+  "id": "R0069",
   "name": "3-(4-methyl-3-(methyl(7-nitroso-7H-pyrrolo[2,3-d]pyrimidin-4-yl)amino)piperidin-1-yl)-3-oxopropanenitrile",
   "smiles": "C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(N=O)c1ncnc2[nH]ccc12",
   "verdict": "features differ",
@@ -3198,7 +3198,7 @@
   "our_confidence": "medium"
  },
  {
-  "id": "R0687",
+  "id": "R0610",
   "name": "5-((2,4-dichlorophenyl)(nitroso)amino)-4-fluoro-N-(2-hydroxyethoxy)-1-methyl-1H-benzo[d]imidazole-6-carboxamide",
   "smiles": "Cn1cnc2c(F)c(N(N=O)c3ccc(Br)cc3Cl)c(C(=O)NOCCO)cc21",
   "verdict": "features differ",

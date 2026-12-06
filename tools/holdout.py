@@ -90,7 +90,10 @@ def main() -> int:
     rows = json.loads(RESULTS.read_text(encoding="utf-8"))
     seen: dict[str, dict] = {}
     for r in rows:
-        if r.get("smiles"):
+        # A row whose drawing and CAS lookup disagree is held out of every analysis
+        # until it is adjudicated, as in benchmark_fda.catalogue. Re-scoring its CAS
+        # structure here would count a compound the catalogue leaves unscored.
+        if r.get("smiles") and r.get("structure_basis") != "conflict_needs_review":
             seen.setdefault((r.get("catalogue_no") or "").strip()
                             or r["impurity_name"].lower(), r)
 
